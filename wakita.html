@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wakita Portfolio</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: #ffffff;
+      transition: background 0.5s ease, color 0.5s ease;
+    }
+    body.light-mode {
+      background: #f5f5f5;
+      color: #1e3c72;
+    }
+    h1, h2 { color: #ffcc00; transition: color 0.5s ease; }
+    body.light-mode h1, body.light-mode h2 { color: #ff9900; }
+    p { font-size: 18px; width: 80%; margin: 15px auto; transition: color 0.5s ease; }
+    img { width: 300px; height: 300px; border-radius: 50%; border: 4px solid #ffcc00; margin-top: 20px; box-shadow: 0 0 15px rgba(255,204,0,0.7); transition: transform 0.5s ease, box-shadow 0.5s ease; }
+    img:hover { transform: scale(1.1); box-shadow: 0 0 25px #ffcc00,0 0 50px #ffcc00,0 0 75px #ffcc00; }
+    .info-box { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); border-radius: 10px; width: 60%; margin: 25px auto; padding: 20px; box-shadow: 0 0 10px rgba(255,204,0,0.4); transition: background 0.5s ease, color 0.5s ease; }
+    body.light-mode .info-box { background: rgba(0,0,0,0.05); border: 1px solid rgba(0,0,0,0.1); color: #1e3c72; }
+    .btn-back, .social-link { display:inline-block;text-decoration:none;color:#1e3c72;background-color:#ffcc00;padding:12px 25px;border-radius:5px;font-weight:bold;transition:0.3s ease;box-shadow:0 0 10px #ffcc00,0 0 20px #ffcc00,0 0 40px #ffcc00;margin:8px;}
+    .btn-back:hover, .social-link:hover { background-color:#ffe783; box-shadow:0 0 15px #ffe783,0 0 30px #ffe783,0 0 60px #ffe783; transform: scale(1.05); }
+    .toggle-btn { position: fixed; top: 20px; right: 20px; padding:10px 20px; font-weight:bold; border:none; border-radius:8px; cursor:pointer; background-color:#ffcc00; color:#1e3c72; box-shadow:0 0 10px #ffcc00; transition: all 0.3s ease; z-index:1000; }
+    .toggle-btn:hover { background-color:#ffe783; box-shadow:0 0 15px #ffe783; }
+    section.footer-section { background-color: rgba(255,255,255,0.08); padding:20px 0; width:100%; color:#ffffffa8; font-size:14px; text-align:center; transition: background 0.5s ease, color 0.5s ease; }
+    body.light-mode section.footer-section { background-color: rgba(230,230,230,0.5); color:#555; }
+  </style>
+</head>
+<body>
+
+  <!-- Dark Mode Toggle with Sun/Moon Icon -->
+  <button class="toggle-btn" onclick="toggleMode()">
+    <span id="mode-icon">🌙</span>
+  </button>
+
+  <h1>Wakita, Ryan James C.</h1>
+  <p><strong>Leader</strong></p>
+  <img src="memyself.jpg" alt="Wakita Profile Picture">
+
+  <div class="info-box">
+    <h2>About Me</h2>
+    <p>I am the editor and content formatter of our group. My role focuses on reviewing files,
+    checking accuracy, and ensuring that every output is clean, properly organized, and
+    consistent with our group’s formatting style. I enjoy improving layouts, correcting
+    errors, and polishing content so that our final work looks professional and easy to
+    understand. I value precision, clarity, and teamwork in every project we complete.</p>
+  </div>
+
+  <div class="info-box">
+    <h2>Skills</h2>
+    <p>File Editing and Content Formatting<br>
+    Grammar and Structure Checking<br>
+    Layout Organization and Consistency Review<br>
+    Attention to Detail and Quality Assurance<br>
+    Team Coordination and Documentation Handling</p>
+  </div>
+
+  <div class="info-box">
+    <h2>Social Media</h2>
+    <a href="https://www.facebook.com/share/1FJr7NyfQA/" class="social-link" target="_blank">Facebook</a>
+    <a href="https://www.instagram.com/ry.raiy?igsh=MW9wY2R1M3plc2s3MA==" class="social-link" target="_blank">Instagram</a>
+    <a href="https://www.tiktok.com/@raiyyy?_r=1&_t=ZS-91PT5hoGqoc" class="social-link" target="_blank">TikTok</a>
+    <a href="https://t.me/raiyjames" class="social-link" target="_blank">Telegram</a>
+  </div>
+
+  <a href="OurGroupPortfolio.html" class="btn-back">⬅ Back to Group Page</a>
+
+  <section class="footer-section">
+    <p>© 2025 Group Portfolio. All Rights Reserved</p>
+  </section>
+
+  <script>
+    const modeIcon = document.getElementById('mode-icon');
+
+    // Load saved mode
+    if(localStorage.getItem('mode') === 'light') {
+      document.body.classList.add('light-mode');
+      modeIcon.textContent = '🌞';
+    } else {
+      modeIcon.textContent = '🌙';
+    }
+
+    function toggleMode() {
+      document.body.classList.toggle('light-mode');
+      if(document.body.classList.contains('light-mode')){
+        localStorage.setItem('mode','light');
+        modeIcon.textContent = '🌞';
+      } else {
+        localStorage.setItem('mode','dark');
+        modeIcon.textContent = '🌙';
+      }
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to Our Group Portfolio</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: #ffffff;
+      text-align: center;
+      transition: background 0.5s ease, color 0.5s ease;
+    }
+
+    body.light-mode {
+      background: #f5f5f5;
+      color: #1e3c72;
+    }
+
+    h1, h2 {
+      color: #ffcc00;
+      transition: color 0.5s ease;
+    }
+
+    body.light-mode h1,
+    body.light-mode h2 {
+      color: #ff9900;
+    }
+
+    p {
+      font-size: 18px;
+      margin: 20px auto;
+      width: 80%;
+      transition: color 0.5s ease;
+    }
+
+    ul {
+      list-style-type: none;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    li {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 20px;
+      width: 260px;
+      padding: 25px;
+      transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease, color 0.5s ease;
+      animation: popUp 0.7s ease;
+    }
+
+    body.light-mode li {
+      background: rgba(0,0,0,0.05);
+      border: 1px solid rgba(0,0,0,0.1);
+      color: #1e3c72;
+    }
+
+    @keyframes popUp {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    li:hover {
+      transform: scale(1.07);
+      background-color: rgba(255, 255, 255, 0.18);
+      box-shadow: 0 0 25px #ffcc00;
+    }
+
+    .profile-pic {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 3px solid #ffcc00;
+      object-fit: cover;
+      transition: 0.4s ease, box-shadow 0.5s ease;
+      box-shadow: 0 0 10px #ffcc00;
+    }
+
+    .profile-pic:hover {
+      transform: scale(1.12);
+      box-shadow: 0 0 15px #ffcc00, 0 0 30px #ffcc00, 0 0 45px #ffcc00;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 12px;
+      text-decoration: none;
+      color: #1e3c72;
+      background-color: #ffcc00;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: 0.3s ease;
+      box-shadow: 0 0 10px #ffcc00;
+    }
+
+    .btn:hover {
+      background-color: #ffe783;
+      box-shadow: 0 0 15px #ffe783, 0 0 30px #ffe783, 0 0 60px #ffe783;
+      transform: scale(1.08);
+    }
+
+    @keyframes zoomIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    img.main-pic {
+      width: 600px;
+      height: 380px;
+      border-radius: 10px;
+      border: 2px solid #ffcc00;
+      margin: 30px 0;
+      animation: zoomIn 1s ease forwards;
+      transition: transform 0.5s ease, box-shadow 0.5s ease, opacity 1s ease-in-out;
+      opacity: 1;
+    }
+
+    img.main-pic:hover {
+      transform: scale(1.08) rotate(2deg);
+      box-shadow: 0 0 25px #ffcc00, 0 0 50px #ffcc00;
+    }
+
+    section.header-section{
+      background: rgba(255, 255, 255, 0.08);
+      padding: 30px 0;
+      margin-bottom: 20px;
+      transition: background 0.5s ease, color 0.5s ease;
+    }
+
+    body.light-mode section.header-section {
+      background: rgba(0,0,0,0.05);
+      color: #1e3c72;
+    }
+
+    section.footer-section {
+      background-color: rgba(255, 255, 255, 0.08); 
+      padding: 30px 0;
+      width: 100%;
+      color: #ffffffa8;
+      font-size: 14px;
+      text-align: center;
+      transition: background 0.5s ease, color 0.5s ease;
+    } 
+
+    body.light-mode section.footer-section {
+      background-color: rgba(230, 230, 230, 0.5);
+      color: #555;
+    }
+
+    .toggle-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 10px 20px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background-color: #ffcc00;
+      color: #1e3c72;
+      box-shadow: 0 0 10px #ffcc00;
+      transition: all 0.3s ease;
+      z-index: 1001;
+    }
+
+    .toggle-btn:hover {
+      background-color: #ffe783;
+      box-shadow: 0 0 15px #ffe783;
+    }
+
+    /* Navigation Bar - BIGGER */
+    nav {
+      width: 100%;
+      background-color: rgba(0,0,0,0.3);
+      display: flex;
+      justify-content: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      padding: 20px 0;      /* increased padding for taller navbar */
+      transition: background 0.5s ease;
+    }
+
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      margin: 0 30px;       /* more space between links */
+      font-weight: bold;
+      font-size: 20px;      /* bigger font size */
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #ffcc00;
+    }
+
+    body.light-mode nav {
+      background-color: rgba(255,255,255,0.3);
+    }
+
+    body.light-mode nav a {
+      color: #1e3c72;
+    }
+
+    body.light-mode nav a:hover {
+      color: #ff9900;
+    }
+
+    /* Adjust spacing so header doesn't hide behind nav */
+    .nav-spacing {
+      height: 70px;  /* increased height to match bigger navbar */
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#members">Members</a>
+    <a href="#gallery">Gallery</a>
+  </nav>
+  <div class="nav-spacing"></div>
+
+  <!-- Dark Mode Toggle Button with Sun/Moon Icon -->
+  <button class="toggle-btn" onclick="toggleMode()">
+    <span id="mode-icon">🌙</span>
+  </button>
+
+  <!-- Header Section -->
+  <section class="header-section" id="home">
+    <h1>Welcome to Our Group Portfolio</h1>
+    <p>
+      Hello! We are <strong>Group 8</strong>, a team of motivated students who believe in teamwork, creativity, and continuous learning. 
+      Our group combines different skills such as web development, designing, editing, research, and project management. 
+      Together, we collaborate, share ideas, and support each other to produce meaningful and well-crafted outputs. 
+      This webpage showcases who we are, our roles, and the teamwork that makes our group effective.
+    </p>
+  </section>
+
+  <h2 id="members">Meet Our Members</h2>
+  <ul>
+    <li>
+      <img src="udansolopic.jpg" alt="Udan Picture" class="profile-pic"><br>
+      <strong>Udan, Niel Ian R.</strong><br>
+      Leader<br>
+      <small>Team leader, project organizer, and main developer.</small><br>
+      <a href="udan.html" class="btn">View Portfolio</a>
+    </li>
+    <li>
+      <img src="batallasolopic.jpg" alt="Batalla Picture" class="profile-pic"><br>
+      <strong>Batalla, Maricris E.</strong><br>
+      Member<br>
+      <small>Creative designer and researcher of the group.</small><br>
+      <a href="batalla.html" class="btn">View Portfolio</a>
+    </li>
+    <li>
+      <img src="memyself.jpg" alt="Wakita Picture" class="profile-pic"><br>
+      <strong>Wakita, Ryan James C.</strong><br>
+      Member<br>
+      <small>Editor of group files and content formatter.</small><br>
+      <a href="wakita.html" class="btn">View Portfolio</a>
+    </li>
+    <li>
+      <img src="acostasolopic.jpg" alt="Acosta Picture" class="profile-pic"><br>
+      <strong>Acosta, James Vincent O.</strong><br>
+      Member<br>
+      <small>Supports layout design and quality checking.</small><br>
+      <a href="acosta.html" class="btn">View Portfolio</a>
+    </li>
+  </ul>
+
+  <h2 id="gallery">Our Group Photo</h2>
+  <img id="groupPhoto" src="group8pic.jpg" alt="Group 8 - Team Picture" class="main-pic">
+
+  <section class="footer-section" id="contact">
+    <p>© 2025 Group Portfolio. All Rights Reserved</p>
+  </section>
+
+  <script>
+    // Dark Mode with Sun/Moon Icon
+    const modeIcon = document.getElementById('mode-icon');
+
+    if(localStorage.getItem('mode') === 'light') {
+      document.body.classList.add('light-mode');
+      modeIcon.textContent = '🌞';
+    } else {
+      modeIcon.textContent = '🌙';
+    }
+
+    function toggleMode() {
+      document.body.classList.toggle('light-mode');
+      if(document.body.classList.contains('light-mode')){
+        localStorage.setItem('mode', 'light');
+        modeIcon.textContent = '🌞';
+      } else {
+        localStorage.setItem('mode', 'dark');
+        modeIcon.textContent = '🌙';
+      }
+    }
+
+    // Group Photo Slideshow with Fade
+    const groupPhotos = [
+      'group8pic.jpg',
+      'group8pic2.jpg',
+      'group8pic3.jpg',
+      'group8pic4.jpg'
+    ];
+
+    let currentIndex = 0;
+    const groupPhoto = document.getElementById('groupPhoto');
+
+    setInterval(() => {
+      groupPhoto.style.opacity = 0; // fade out
+      setTimeout(() => {
+        currentIndex = (currentIndex + 1) % groupPhotos.length;
+        groupPhoto.src = groupPhotos[currentIndex];
+        groupPhoto.style.opacity = 1; // fade in
+      }, 1000); // matches CSS transition
+    }, 4000); // 4s per slide
+  </script>
+
+</body>
+</html>
